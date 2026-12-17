@@ -1,0 +1,56 @@
+{
+  "name": "@sylf/solana",
+  "version": "1.0.0",
+  "description": "Generic Solana provider discovery, account normalization, and client utilities.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@sylf/core": "1.0.0"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "sylf",
+    "account",
+    "solana",
+    "wallet",
+    "provider",
+    "wallet-standard",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Gilang Ramadan",
+  "homepage": "https://github.com/wisp-id/sylf/tree/main/packages/solana#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wisp-id/sylf.git",
+    "directory": "packages/solana"
+  },
+  "bugs": {
+    "url": "https://github.com/wisp-id/sylf/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

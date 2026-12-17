@@ -1,0 +1,62 @@
+{
+  "name": "@sylf/wallet-plugin-wisp",
+  "version": "1.0.0",
+  "description": "Sylf integration primitives for Wisp Wallet sessions, providers, embedded apps, and Telegram transport.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@sylf/antelope": "1.0.0",
+    "@sylf/core": "1.0.0",
+    "@sylf/evm": "1.0.0",
+    "@sylf/session": "1.0.0",
+    "@sylf/vexanium": "1.0.0"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "sylf",
+    "wisp",
+    "wisp-wallet",
+    "wallet-plugin",
+    "session",
+    "signing",
+    "vexanium",
+    "antelope",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Gilang Ramadan",
+  "homepage": "https://github.com/wisp-id/sylf/tree/main/packages/wallet-plugin-wisp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wisp-id/sylf.git",
+    "directory": "packages/wallet-plugin-wisp"
+  },
+  "bugs": {
+    "url": "https://github.com/wisp-id/sylf/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

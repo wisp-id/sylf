@@ -1,0 +1,57 @@
+{
+  "name": "@sylf/contract",
+  "version": "1.0.0",
+  "description": "ABI-aware Antelope smart-contract client for Sylf.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@sylf/abi": "1.0.0",
+    "@sylf/rpc": "1.0.0"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "sylf",
+    "antelope",
+    "contract",
+    "abi",
+    "rpc",
+    "transaction",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Gilang Ramadan",
+  "homepage": "https://github.com/wisp-id/sylf/tree/main/packages/contract#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wisp-id/sylf.git",
+    "directory": "packages/contract"
+  },
+  "bugs": {
+    "url": "https://github.com/wisp-id/sylf/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

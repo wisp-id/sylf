@@ -1,0 +1,61 @@
+{
+  "name": "sylf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "clean": "rm -rf packages/*/dist packages/*/*.tsbuildinfo",
+    "format": "biome format --write packages/*/src scripts package.json package-lock.json tsconfig.json tsconfig.base.json packages/*/package.json packages/*/tsconfig.json specs/*.json biome.json",
+    "format:check": "biome format packages/*/src scripts package.json package-lock.json tsconfig.json tsconfig.base.json packages/*/package.json packages/*/tsconfig.json specs/*.json biome.json",
+    "lint": "biome lint packages/*/src scripts",
+    "check:release": "node scripts/check-release.mjs",
+    "check:public-content": "node scripts/check-public-content.mjs",
+    "audit:native": "node scripts/audit-native.mjs",
+    "audit:release": "node scripts/audit-release-tarballs.mjs",
+    "build:native": "tsc -b packages/core packages/crypto packages/abi packages/rpc packages/contract packages/account packages/antelope packages/signing-request packages/session",
+    "build": "tsc -b packages/core packages/evm packages/solana packages/crypto packages/abi packages/rpc packages/contract packages/account packages/antelope packages/signing-request packages/connect packages/connect-relay packages/vexanium packages/wallet-plugin-wisp packages/session",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "pack:native": "npm run clean && npm run build:native && npm pack --dry-run -w @sylf/core -w @sylf/crypto -w @sylf/abi -w @sylf/rpc -w @sylf/contract -w @sylf/account -w @sylf/antelope -w @sylf/signing-request -w @sylf/session",
+    "pack:dry-run": "npm pack --dry-run --workspaces",
+    "test": "node scripts/test-signing.mjs && node scripts/test-provider-contract.mjs && node scripts/test-provider-spec.mjs && node scripts/test-provider-author.mjs && node scripts/test-wisp-protocol.mjs && node scripts/test-wisp-telegram-protocol.mjs && node scripts/test-wisp-connector.mjs && node scripts/test-wisp-session-restore.mjs && node scripts/test-wisp-telegram-transport.mjs && node scripts/test-wisp-api-namespace.mjs && node scripts/test-wisp-telegram-tma-return.mjs && node scripts/test-sdk-behavior.mjs && node scripts/test-evm-frame-provider.mjs && node scripts/test-frame-security.mjs && node scripts/test-resource-estimation.mjs && node scripts/test-connect.mjs && npm run test:native && node scripts/test-general-purpose.mjs",
+    "test:native": "node scripts/test-crypto.mjs && node scripts/test-abi.mjs && node scripts/test-rpc.mjs && node scripts/test-contract-account.mjs && node scripts/test-antelope-client.mjs && node scripts/test-signing-request.mjs && node scripts/test-session.mjs && node scripts/test-native-antelope.mjs && node scripts/test-vexanium-abi.mjs",
+    "test:signing-request": "node scripts/test-signing-request.mjs",
+    "test:vexanium-abi": "node scripts/test-vexanium-abi.mjs",
+    "verify:vexanium": "node scripts/verify-vexanium-live.mjs",
+    "validate:native": "npm run clean && npm run format:check && npm run check:boundaries && npm run check:release && npm run check:public-content && npm run build:native && npm run test:native && npm run pack:native",
+    "validate": "npm run clean && npm run format:check && npm run lint && npm run check:boundaries && npm run check:release && npm run check:public-content && npm run build && npm run typecheck && npm test && npm run pack:dry-run",
+    "release:dry-run": "npm run candidate:verify && npm run audit:release && npm run verify:vexanium && npm run verify:connect && npm audit && npm run audit:native",
+    "release:npm": "node scripts/publish-release.mjs",
+    "check:boundaries": "node scripts/check-package-boundaries.mjs",
+    "check:api": "node scripts/check-api-compat.mjs",
+    "candidate:create": "node scripts/create-release-candidate.mjs",
+    "candidate:verify": "node scripts/verify-release-candidate.mjs",
+    "release:candidate": "npm run validate && npm run check:api && npm run candidate:create && npm run audit:release",
+    "verify:connect": "node scripts/verify-connect-live.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.12",
+    "@types/node": "^24.13.3",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "license": "MIT",
+  "author": "Gilang Ramadan",
+  "contributors": [
+    "Wisp ID"
+  ],
+  "description": "Modern TypeScript SDK for Vexanium applications, wallet connectivity, contracts, transactions, resource estimation, VSR, VEX EVM, and reusable chain primitives.",
+  "homepage": "https://github.com/wisp-id/sylf#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wisp-id/sylf.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wisp-id/sylf/issues"
+  }
+}

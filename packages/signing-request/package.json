@@ -1,0 +1,63 @@
+{
+  "name": "@sylf/signing-request",
+  "version": "1.0.0",
+  "description": "Chain-neutral Antelope signing-request creation, parsing, resolution, inspection, signatures, callbacks, and compression.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@sylf/abi": "1.0.0",
+    "@sylf/antelope": "1.0.0",
+    "@sylf/crypto": "1.0.0",
+    "@sylf/rpc": "1.0.0",
+    "pako": "^2.2.0"
+  },
+  "devDependencies": {
+    "@types/pako": "^2.0.4"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "sylf",
+    "antelope",
+    "esr",
+    "signing-request",
+    "transaction",
+    "wallet",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Gilang Ramadan",
+  "homepage": "https://github.com/wisp-id/sylf/tree/main/packages/signing-request#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wisp-id/sylf.git",
+    "directory": "packages/signing-request"
+  },
+  "bugs": {
+    "url": "https://github.com/wisp-id/sylf/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

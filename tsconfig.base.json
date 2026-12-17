@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "composite": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "paths": {
+      "@sylf/core": ["./packages/core/dist/index.d.ts"],
+      "@sylf/evm": ["./packages/evm/dist/index.d.ts"],
+      "@sylf/solana": ["./packages/solana/dist/index.d.ts"],
+      "@sylf/vexanium": ["./packages/vexanium/dist/index.d.ts"],
+      "@sylf/wallet-plugin-wisp": ["./packages/wallet-plugin-wisp/dist/index.d.ts"],
+      "@sylf/crypto": ["./packages/crypto/dist/index.d.ts"],
+      "@sylf/abi": ["./packages/abi/dist/index.d.ts"],
+      "@sylf/rpc": ["./packages/rpc/dist/index.d.ts"],
+      "@sylf/contract": ["./packages/contract/dist/index.d.ts"],
+      "@sylf/account": ["./packages/account/dist/index.d.ts"],
+      "@sylf/antelope": ["./packages/antelope/dist/index.d.ts"],
+      "@sylf/signing-request": ["./packages/signing-request/dist/index.d.ts"],
+      "@sylf/session": ["./packages/session/dist/index.d.ts"],
+      "@sylf/connect": ["./packages/connect/dist/index.d.ts"],
+      "@sylf/connect/modal": ["./packages/connect/dist/modal.d.ts"]
+    }
+  }
+}

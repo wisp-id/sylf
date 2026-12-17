@@ -1,0 +1,56 @@
+{
+  "name": "@sylf/abi",
+  "version": "1.0.0",
+  "description": "Pure TypeScript Antelope ABI, binary, exact asset, extended asset, and name codec.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@sylf/crypto": "1.0.0"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "sylf",
+    "antelope",
+    "abi",
+    "serialization",
+    "binary",
+    "asset",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Gilang Ramadan",
+  "homepage": "https://github.com/wisp-id/sylf/tree/main/packages/abi#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wisp-id/sylf.git",
+    "directory": "packages/abi"
+  },
+  "bugs": {
+    "url": "https://github.com/wisp-id/sylf/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

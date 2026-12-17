@@ -1,0 +1,71 @@
+{
+  "name": "@sylf/vexanium",
+  "version": "1.0.0",
+  "description": "Vexanium SDK client for wallet connection, ABI-aware transactions, resource requirements and funding quotes, VSR, chain presets, and VEX EVM utilities.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./antelope": {
+      "types": "./dist/antelope.d.ts",
+      "import": "./dist/antelope.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@sylf/abi": "1.0.0",
+    "@sylf/antelope": "1.0.0",
+    "@sylf/connect": "1.0.0",
+    "@sylf/core": "1.0.0",
+    "@sylf/crypto": "1.0.0",
+    "@sylf/evm": "1.0.0",
+    "@sylf/rpc": "1.0.0",
+    "@sylf/signing-request": "1.0.0"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "sylf",
+    "vexanium",
+    "vex",
+    "bridge",
+    "provider",
+    "wallet",
+    "antelope",
+    "vsr",
+    "signing-request",
+    "transaction",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Gilang Ramadan",
+  "homepage": "https://github.com/wisp-id/sylf/tree/main/packages/vexanium#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wisp-id/sylf.git",
+    "directory": "packages/vexanium"
+  },
+  "bugs": {
+    "url": "https://github.com/wisp-id/sylf/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

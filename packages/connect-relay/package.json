@@ -1,0 +1,62 @@
+{
+  "name": "@sylf/connect-relay",
+  "version": "1.0.0",
+  "description": "Self-hostable relay for Sylf Connect: blind message routing, offline mailbox, and browser-origin attestation.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@sylf/connect": "1.0.0",
+    "ws": "^8.23.2"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "sylf",
+    "connect",
+    "relay",
+    "websocket",
+    "wallet",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Gilang Ramadan",
+  "homepage": "https://github.com/wisp-id/sylf/tree/main/packages/connect-relay#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wisp-id/sylf.git",
+    "directory": "packages/connect-relay"
+  },
+  "bugs": {
+    "url": "https://github.com/wisp-id/sylf/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "bin": {
+    "sylf-connect-relay": "./dist/cli.js"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.2"
+  }
+}
